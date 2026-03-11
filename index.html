@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Age Category Checker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #08323c;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .checker-box {
+            background-color: #fff;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 300px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        input, button {
+            margin: 10px 0;
+            padding: 8px;
+            width: 80%;
+            border-radius: 5px;
+            border: 1px solid #3e24a4;
+            font-size: 16px;
+        }
+
+        button {
+            cursor: pointer;
+            background-color: #3498db;
+            color: #fff;
+            border: none;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        .child { 
+            background-color: #3498db;
+            color: #fff; 
+        }
+        .teen { 
+            background-color:#f1c40f; 
+            color: #fff;
+         }
+        .adult { 
+            
+            background-color: #2ecc71;
+            color: #fff; }
+        .senior { 
+            background-color: #c73d95; 
+            color: #fff;
+         }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+
+    <div class="checker-box">
+        <h1>Age Category Checker</h1>
+        <input type="number" id="age" placeholder="Enter your age">
+        <button onclick="checkAge()">Check Category</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function checkAge() {
+            let age = parseInt(document.getElementById("age").value);
+            let category;
+            let message;
+            if (isNaN(age) || age < 0) {
+                document.getElementById("result").innerHTML = "<span class='error'>Please enter a valid age.</span>";
+                document.getElementById("result").className = "";
+                return;
+            }
+            if (age <= 12) category = "Child";
+            else if (age <= 19) category = "Teenager";
+            else if (age <= 59) category = "Adult";
+            else category = "Senior";
+
+            switch(category) {
+                case "Child":
+                    message = "You are young and full of energy!";
+                    document.getElementById("result").className = "child";
+                    break;
+                case "Teenager":
+                    message = "Enjoy your teenage years!";
+                    document.getElementById("result").className = "teen";
+                    break;
+                case "Adult":
+                    message = "Time to achieve your goals!";
+                    document.getElementById("result").className = "adult";
+                    break;
+                case "Senior":
+                    message = "Enjoy your golden years!";
+                    document.getElementById("result").className = "senior";
+                    break;
+                default:
+                    message = "Invalid age";
+                    document.getElementById("result").className = "";
+            }
+            document.getElementById("result").innerHTML = `Category: ${category}<br>${message}`;
+        }
+    </script>
+</body>
+</html>
